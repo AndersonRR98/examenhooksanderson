@@ -1,0 +1,50 @@
+.user-card {
+  width: 300px;
+  background-color: rgb(43, 250, 212);
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  text-align: center;
+  transition: transform 0.3s ease;
+}
+
+.user-card:hover {
+  transform: translateY(-5px);
+}
+
+.user-image {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 15px;
+  border: 3px solid #3498db;
+}
+
+.user-name {
+  color: #2c3e50;
+  margin-bottom: 10px;
+}
+
+.user-description {
+  color: #7f8c8d;
+  margin-bottom: 15px;
+}
+
+.contact-btn {
+  background-color: #3498db;
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.contact-btn:hover {
+  background-color: #2980b9;
+}
+
+.contact-btn.contacted {
+  background-color: #2ecc71;
+}
