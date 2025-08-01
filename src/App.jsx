@@ -1,13 +1,12 @@
 import React from "react";
-import { CardCliente } from './Components/CardCliente';
-import { ListaClientes } from './Components/ListaClientes';
-
+import ListaClientes from "./Components/ListaClientes";
+import "./App.css";
 
 function App() {
   return (
-    <div>
-      <CardCliente />
-      <ListaClientes/>
+    <div className="app-container">
+      <h1>Gestión de Clientes</h1>
+      <ListaClientes />
     </div>
   );
 }

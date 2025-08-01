@@ -1,0 +1,12 @@
+.app-container {
+  text-align: center;
+  font-family: Arial, sans-serif;
+  background: #eef1f7;
+  min-height: 100vh;
+  padding: 10px;
+}
+
+h1 {
+  margin-top: 10px;
+  color: #222;
+}

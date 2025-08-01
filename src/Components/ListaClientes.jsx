@@ -1,41 +1,48 @@
-import { useState } from 'react';
-import  './ListaClientes.css';
-import userImg from '../assets/farmaceutico.png';
-import user2Img from '../assets/hombre.png';
-import user3Img from '../assets/mujer.png';
+import React, { useState } from "react";
+import CardCliente from "./CardCliente";
+import "./ListaClientes.css";
 
- 
-const clientes = [
-  {
-    id: 1,
-    name: 'pablo',
-    description: 'trabajor de obras',
-    image: userImg
-  },
-  {
-    id: 2,
-    name: 'vanesa',
-    description: 'profesora',
-    image: user2Img
-  },
-  {
-    id: 3,
-    name: 'camilo',
-    description: 'ingeniero',
-    image: user3Img
-  },
-];
-export const ListaClientes = () => {
-  const [count, setCount] = useState(0);
+// Importar imágenes locales
+import img1 from "../assets/cliente1.png";
+import img2 from "../assets/cliente2.png";
+import img3 from "../assets/cliente3.png";
+
+function ListaClientes() {
+  const [clientes, setClientes] = useState([
+    { id: 1, nombre: "Juan Pérez", email: "juan@gmail.com", ciudad: "Bogotá", imagen: img1 },
+    { id: 2, nombre: "Ana López", email: "ana@gmail.com", ciudad: "Medellín", imagen: img2 },
+    { id: 3, nombre: "Carlos Díaz", email: "carlos@gmail.com", ciudad: "Cali", imagen: img3 },
+  ]);
+
+  const agregarCliente = () => {
+    const nuevo = {
+      id: clientes.length + 1,
+      nombre: "Nuevo Cliente",
+      email: "nuevo@gmail.com",
+      ciudad: "Barranquilla",
+      imagen: img1 // puedes usar una imagen por defecto de assets
+    };
+    setClientes([...clientes, nuevo]);
+  };
 
   return (
-  <section className="users-clientes">
-    <h1>Clientes</h1>
-     <div className="users-grid">
+    <div className="lista-clientes-container">
+      <button className="btn-agregar" onClick={agregarCliente}>
+        ➕ Agregar Cliente
+      </button>
+      <div className="clientes-grid">
         {clientes.map((cliente) => (
-        <UserCard key={cliente.id} cliente={cliente} />
-         ))}
-       </div>
-    </section>
-  )
+          <CardCliente
+            key={cliente.id}
+            nombre={cliente.nombre}
+            email={cliente.email}
+            ciudad={cliente.ciudad}
+            imagen={cliente.imagen}
+          />
+        ))}
+      </div>
+    </div>
+  );
 }
+
+export default ListaClientes;
